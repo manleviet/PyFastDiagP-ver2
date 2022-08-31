@@ -1,9 +1,9 @@
 #!/usr/bin/env python
 """
-Deep first search approach - but right to left
+Deep first search approach
 The assumption of consistency of B U C is taken into account first
 
-Limit the number of generated consistency checks to a fixed number of cores.
+Limit the number of generated consistency checks to maxGCC
 """
 
 import multiprocessing as mp
@@ -137,6 +137,7 @@ def lookahead(C, B, Δ, level):
 
         if not (hashcode in lookupTable):
             currentNumGenCC = currentNumGenCC + 1
+            # AddCC(B U C)
             future = pool.apply_async(checker.is_consistent, args=([BwithC, solver_path]))
             lookupTable.update({hashcode: future})
 

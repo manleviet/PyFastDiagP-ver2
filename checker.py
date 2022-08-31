@@ -11,8 +11,8 @@ counter_CC = 0
 
 def is_consistent(C: list, solver_path: str) -> (bool, float):
     """
-    Check if the given CNF formula is consistent using Choco Solver.
-    :param solver_path: the path to the Choco Solver jar file
+    Check if the given CNF formula is consistent using a solver.
+    :param solver_path: the path to the solver jar file
     :param C: a list of clauses
     :return: a tuple of two values:
         - a boolean value indicating whether the given CNF formula is consistent

@@ -1,10 +1,10 @@
 #!/usr/bin/env python
 """
-Deep first search approach - but right to left
+Deep first search approach
 The assumption of consistency of B U C is taken into account first
 
-Limit the number of generated consistency checks to a fixed number of cores.
-maxNumGenCC = min(numCores - 1, 4)
+Limit the number of generated consistency checks to maxGCC
+maxNumGenCC = min(numCores - 1, 7)
 """
 import multiprocessing as mp
 import sys
@@ -218,7 +218,7 @@ if __name__ == '__main__':
         in_model_filename = "./data/tests/test_model.cnf"
         in_req_filename = "./data/tests/test_prod_1.cnf"
         solver_path = "solver_apps/org.sat4j.core.jar"
-    maxNumGenCC = min(numCores - 1, 4)
+    maxNumGenCC = min(numCores - 1, 7)
 
     B, C = utils.prepare_cstrs_sets(in_model_filename, in_req_filename)
 
